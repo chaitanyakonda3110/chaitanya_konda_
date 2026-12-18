@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.env
+.env.*
+.DS_Store
+public/assets/_tmp.png
+.claude/
+__pycache__/
