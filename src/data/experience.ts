@@ -42,7 +42,7 @@ export const experience: Experience[] = [
     org: 'Agile Capital Services',
     role: 'Marketing & Human Resources Intern',
     type: 'Internship',
-    period: 'Jan 2026 – Mar 2026',
+    period: '6 Jan 2026 – 1 Mar 2026',
     location: 'Online · MSRIM Industry Learning Programme (ILP)',
     summary:
       'Winter internship in marketing and HR for a financial-services firm, delivered through MSRIM’s Industry Learning Programme.',
@@ -53,6 +53,7 @@ export const experience: Experience[] = [
     ],
     contributions: ['Supported business-development and campaign monitoring with structured lead records.'],
     tools: ['Lead tracking', 'Market research', 'Perplexity', 'Claude'],
+    certificate: 'assets/certificates/agile-internship.webp',
   },
   {
     id: 'tcs',

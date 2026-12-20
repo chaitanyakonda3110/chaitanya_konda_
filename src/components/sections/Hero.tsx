@@ -84,22 +84,22 @@ export function Hero() {
             <svg viewBox="0 0 400 400" className="h-full w-full opacity-70">
               <defs>
                 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stopColor="#b4bfff" stopOpacity=".5" />
-                  <stop offset="1" stopColor="#6ee7d2" stopOpacity=".05" />
+                  <stop offset="0" stopColor="rgb(var(--a-soft))" stopOpacity=".5" />
+                  <stop offset="1" stopColor="rgb(var(--a-teal))" stopOpacity=".05" />
                 </linearGradient>
               </defs>
               <circle cx="200" cy="200" r="190" fill="none" stroke="url(#ring)" strokeDasharray="2 6" />
-              <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.06)" />
+              <circle cx="200" cy="200" r="150" fill="none" stroke="rgb(var(--c-white) / .08)" />
               <g className={reduce ? '' : 'origin-center animate-[spin_60s_linear_infinite]'} style={{ transformOrigin: '200px 200px' }}>
-                <circle cx="200" cy="10" r="3" fill="#b4bfff" />
-                <circle cx="390" cy="200" r="2" fill="#6ee7d2" />
+                <circle cx="200" cy="10" r="3" fill="rgb(var(--a-soft))" />
+                <circle cx="390" cy="200" r="2" fill="rgb(var(--a-teal))" />
               </g>
             </svg>
           </div>
 
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-ink-850 shadow-glow">
             <Img src={profile.portrait} alt={`Portrait of ${profile.fullName}`} loading="eager" width={900} height={1045} className="aspect-[900/1045] w-full object-cover" />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/95 via-ink-950/50 to-transparent p-5 pt-16">
+            <div className="theme-dark absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/95 via-ink-950/50 to-transparent p-5 pt-16">
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">Currently</p>
               <p className="mt-1 text-sm text-zinc-100">PGDM · Operations & Business Analytics</p>
               <p className="text-xs text-zinc-400">MS Ramaiah Institute of Management · 2025–27</p>
@@ -136,16 +136,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <button
-        onClick={() => scrollToId('about')}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-zinc-600 transition hover:text-zinc-300 md:flex"
-        aria-label="Scroll to About"
-      >
-        Scroll
-        <span className="h-8 w-px overflow-hidden bg-white/10">
-          <span className="block h-1/2 w-full animate-scrollcue bg-gradient-to-b from-transparent via-zinc-300 to-transparent" />
-        </span>
-      </button>
     </section>
   )
 }

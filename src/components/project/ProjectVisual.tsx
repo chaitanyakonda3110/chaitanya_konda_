@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Project } from '../../data/types'
 import { Img } from '../ui/Img'
 
@@ -54,15 +55,15 @@ export function ProjectVisual({ p, large = false }: { p: Project; large?: boolea
             <Img src={p.icon} alt={`${p.name} logo`} className="h-full w-full object-contain" />
           </span>
         ) : (
-          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-900/80 font-display text-2xl italic" style={{ color: p.accent }}>
+          <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-ink-900/80 font-display text-2xl italic tone" style={{ '--tone': p.accent } as CSSProperties}>
             {p.name.charAt(0)}
           </span>
         )}
       </div>
       <div className="relative">
         <p className={`font-display italic leading-none tracking-tight text-zinc-100 ${large ? 'text-5xl' : 'text-[2.15rem]'}`}>{p.name.split(' ').slice(0, 2).join(' ')}</p>
-        <p className="mt-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: p.accent }}>
-          <span className="h-px w-5" style={{ background: p.accent }} />
+        <p className="tone mt-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]" style={{ '--tone': p.accent } as CSSProperties}>
+          <span className="h-px w-5 bg-current" />
           {p.features[0]?.title}
         </p>
       </div>

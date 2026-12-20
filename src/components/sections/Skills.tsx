@@ -30,7 +30,7 @@ export function Skills() {
         <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <LayoutGroup id="skill-tabs">
             <div role="tablist" aria-label="Skill categories" className="no-scrollbar -mx-5 flex gap-1 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
-              {[{ id: 'all', title: 'All', hue: '#e4e4e7' }, ...skillGroups].map((g) => (
+              {[{ id: 'all', title: 'All', hue: 'rgb(var(--z-300))' }, ...skillGroups].map((g) => (
                 <button
                   key={g.id}
                   role="tab"

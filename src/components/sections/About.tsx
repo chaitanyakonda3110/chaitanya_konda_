@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Cog, LineChart, Briefcase, Cpu } from 'lucide-react'
 import { story } from '../../data/profile'
 import { Reveal } from '../ui/Reveal'
@@ -28,7 +29,7 @@ export function About() {
             <div className="grid grid-cols-2 gap-3">
               {pillars.map((p) => (
                 <div key={p.label} className="group rounded-xl border border-white/[0.06] bg-ink-900/60 p-4 transition hover:border-white/15">
-                  <p.icon className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12" style={{ color: p.color }} />
+                  <p.icon className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12 tone" style={{ '--tone': p.color } as CSSProperties} />
                   <p className="mt-3 text-sm font-medium text-zinc-100">{p.label}</p>
                   <p className="text-xs text-zinc-500">{p.note}</p>
                 </div>

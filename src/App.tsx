@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { Background } from './components/layout/Background'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
+import { ScrollCue } from './components/layout/ScrollCue'
 import { Hero } from './components/sections/Hero'
 import { About } from './components/sections/About'
 import { Experience } from './components/sections/Experience'
@@ -34,6 +35,7 @@ export default function App() {
       </a>
       <Background />
       <Navbar />
+      <ScrollCue />
       <main id="main">
         <Hero />
         <About />

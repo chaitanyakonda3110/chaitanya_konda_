@@ -7,7 +7,16 @@
     <meta name="description" content="Portfolio of Konda Chaitanya Sai Teja: Mechanical Engineer, ex-TCS (L2 Operations & SRE), PGDM candidate in Operations & Business Analytics at MS Ramaiah Institute of Management, Bengaluru. Projects in operations analytics, supply chain and applied AI." />
     <meta name="author" content="Konda Chaitanya Sai Teja" />
     <meta name="theme-color" content="#060708" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      // Apply the saved theme before first paint so the page never flashes the wrong colours.
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.classList.add('light')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f7f4')
+        }
+      } catch (e) {}
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Konda Chaitanya Sai Teja · Operations & Business Analytics" />

@@ -6,6 +6,36 @@
   :root {
     --nav-h: 64px;
   }
+  /* Dark is the default palette. .theme-dark re-applies it inside light mode (photo overlays, lightbox). */
+  :root,
+  .theme-dark {
+    --c-white: 255 255 255;
+    --z-50: 250 250 250; --z-100: 244 244 245; --z-200: 228 228 231; --z-300: 212 212 216;
+    --z-400: 161 161 170; --z-500: 113 113 122; --z-600: 82 82 91; --z-700: 63 63 70;
+    --z-800: 39 39 42; --z-900: 24 24 27; --z-950: 9 9 11;
+    --ink-950: 6 7 8; --ink-900: 10 11 14; --ink-850: 14 16 20; --ink-800: 19 22 27; --ink-700: 27 31 38; --ink-600: 39 44 53;
+    --a: 139 156 255; --a-soft: 180 191 255; --a-teal: 110 231 210; --a-amber: 245 194 122;
+    --em-200: 167 243 208; --em-300: 110 231 183; --em-400: 52 211 153;
+    --am-200: 253 230 138; --am-300: 252 211 77;
+    --sk-100: 224 242 254; --sk-300: 125 211 252; --sk-400: 56 189 248;
+    --ro-300: 253 164 175;
+    --grid-line: 0.035;
+    color-scheme: dark;
+  }
+  html.light {
+    --c-white: 17 20 28;
+    --z-50: 10 11 14; --z-100: 20 22 27; --z-200: 34 37 44; --z-300: 52 55 63;
+    --z-400: 72 76 86; --z-500: 92 97 107; --z-600: 118 122 131; --z-700: 160 164 172;
+    --z-800: 206 209 214; --z-900: 228 230 233; --z-950: 243 244 246;
+    --ink-950: 247 247 244; --ink-900: 242 242 238; --ink-850: 255 255 255; --ink-800: 237 237 233; --ink-700: 226 226 221; --ink-600: 205 205 199;
+    --a: 79 91 213; --a-soft: 79 91 213; --a-teal: 13 148 136; --a-amber: 180 83 9;
+    --em-200: 4 120 87; --em-300: 4 120 87; --em-400: 5 150 105;
+    --am-200: 146 64 14; --am-300: 180 83 9;
+    --sk-100: 7 89 133; --sk-300: 3 105 161; --sk-400: 2 132 199;
+    --ro-300: 190 18 60;
+    --grid-line: 0.05;
+    color-scheme: light;
+  }
   html {
     scroll-padding-top: calc(var(--nav-h) + 16px);
     -webkit-tap-highlight-color: transparent;
@@ -15,25 +45,25 @@
     overflow-x: hidden;
   }
   ::selection {
-    background: rgba(139, 156, 255, 0.35);
-    color: #fff;
+    background: rgb(var(--a) / 0.35);
+    color: rgb(var(--z-50));
   }
   :focus-visible {
-    outline: 2px solid #8b9cff;
+    outline: 2px solid rgb(var(--a));
     outline-offset: 3px;
     border-radius: 6px;
   }
   /* Scrollbars */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #272c35 transparent;
+    scrollbar-color: rgb(var(--ink-600)) transparent;
   }
   *::-webkit-scrollbar {
     width: 10px;
     height: 10px;
   }
   *::-webkit-scrollbar-thumb {
-    background: #272c35;
+    background: rgb(var(--ink-600));
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
@@ -81,8 +111,8 @@
 
 @layer utilities {
   .grid-bg {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgb(var(--c-white) / var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-white) / var(--grid-line)) 1px, transparent 1px);
     background-size: 56px 56px;
   }
   .mask-fade-b {
@@ -102,6 +132,14 @@
   }
 }
 
+/* Project and category accent colours are pastel; in light mode they are darkened so text stays readable. */
+.tone {
+  color: var(--tone);
+}
+html.light .tone {
+  color: color-mix(in srgb, var(--tone) 52%, #111);
+}
+
 /* Spotlight border used by interactive cards (CSS vars set on pointermove) */
 .spotlight {
   --mx: 50%;
@@ -113,7 +151,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(180, 191, 255, 0.45), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--a-soft) / 0.45), transparent 45%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -129,7 +167,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(600px circle at var(--mx) var(--my), rgba(139, 156, 255, 0.06), transparent 40%);
+  background: radial-gradient(600px circle at var(--mx) var(--my), rgb(var(--a) / 0.06), transparent 40%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -149,4 +187,18 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Light mode: cards need a soft shadow to separate from the off-white page */
+html.light .card {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 30px -14px rgba(16, 24, 40, 0.12);
+}
+html.light .btn-primary {
+  box-shadow: 0 8px 24px -10px rgba(79, 91, 213, 0.45);
+}
+/* Swap themes instantly, without every element animating its colours */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }

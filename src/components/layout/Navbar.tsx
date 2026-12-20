@@ -5,6 +5,7 @@ import { useActiveSection } from '../../hooks/useActiveSection'
 import { scrollToId } from '../../lib/scroll'
 import { asset } from '../../lib/asset'
 import { profile } from '../../data/profile'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 export const navItems = [
   { id: 'about', label: 'About' },
@@ -44,11 +45,11 @@ export function Navbar() {
       <nav
         aria-label="Primary"
         className={`mx-auto mt-3 flex h-12 w-[calc(100%-1.5rem)] max-w-6xl items-center justify-between rounded-full border px-3 pl-4 transition-all duration-500 sm:mt-4 ${
-          scrolled ? 'border-white/10 bg-ink-900/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl' : 'border-transparent bg-transparent'
+          scrolled ? 'border-white/10 bg-ink-900/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl light:shadow-[0_8px_30px_-14px_rgba(16,24,40,0.18)]' : 'border-transparent bg-transparent'
         }`}
       >
         <button onClick={() => go('top')} className="group flex items-center gap-2.5" aria-label="Back to top">
-          <span className="grid h-7 w-7 place-items-center rounded-lg border border-white/10 bg-ink-800 font-display text-[15px] italic text-accent-soft transition group-hover:border-accent/50">ck</span>
+          <img src={asset('assets/profile/avatar.webp')} alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover ring-1 ring-white/15 transition group-hover:ring-accent/60" />
           <span className="hidden whitespace-nowrap text-sm font-medium tracking-tight text-zinc-200 sm:block lg:hidden xl:block">{profile.shortName}</span>
         </button>
 
@@ -70,6 +71,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a href={asset(profile.resume)} download className="hidden items-center gap-1.5 rounded-full bg-zinc-100 px-3.5 py-1.5 text-[13px] font-medium text-ink-950 transition hover:bg-white sm:inline-flex">
             <Download className="h-3.5 w-3.5" /> Resume
           </a>

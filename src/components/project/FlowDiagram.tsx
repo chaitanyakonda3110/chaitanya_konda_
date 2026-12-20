@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronRight, RotateCcw } from 'lucide-react'
 import type { Diagram } from '../../data/types'
@@ -40,7 +41,7 @@ export function FlowDiagram({ diagram, accent }: { diagram: Diagram; accent: str
       </div>
       {diagram.loopNote && (
         <p className="mt-4 flex items-start gap-2 border-t border-white/[0.06] pt-3 text-xs text-zinc-400">
-          <RotateCcw className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: accent }} />
+          <RotateCcw className="tone mt-0.5 h-3.5 w-3.5 shrink-0" style={{ '--tone': accent } as CSSProperties} />
           {diagram.loopNote}
         </p>
       )}

@@ -64,7 +64,7 @@ export function Modal({ onClose, labelledBy, children, size = 'lg', accent = '#8
       exit={{ opacity: 0 }}
       transition={{ duration: reduce ? 0 : 0.25 }}
     >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={onClose} aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-md light:bg-zinc-800/60" onClick={onClose} aria-hidden="true" />
       <motion.div
         ref={panel}
         role="dialog"

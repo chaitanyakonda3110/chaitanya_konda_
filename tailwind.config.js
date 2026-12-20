@@ -1,23 +1,24 @@
+import colors from 'tailwindcss/colors'
+import plugin from 'tailwindcss/plugin'
+
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`
+const scale = (prefix, keys) => Object.fromEntries(keys.map((k) => [k, v(`${prefix}-${k}`)]))
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        ink: {
-          950: '#060708',
-          900: '#0a0b0e',
-          850: '#0e1014',
-          800: '#13161b',
-          700: '#1b1f26',
-          600: '#272c35',
-        },
-        accent: {
-          DEFAULT: '#8b9cff',
-          soft: '#b4bfff',
-          teal: '#6ee7d2',
-          amber: '#f5c27a',
-        },
+        // Every neutral and accent reads a CSS variable so the light theme can swap the whole palette (see index.css).
+        white: v('c-white'),
+        zinc: scale('z', [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        ink: scale('ink', [950, 900, 850, 800, 700, 600]),
+        accent: { DEFAULT: v('a'), soft: v('a-soft'), teal: v('a-teal'), amber: v('a-amber') },
+        emerald: { ...colors.emerald, ...scale('em', [200, 300, 400]) },
+        amber: { ...colors.amber, ...scale('am', [200, 300]) },
+        sky: { ...colors.sky, ...scale('sk', [100, 300, 400]) },
+        rose: { ...colors.rose, ...scale('ro', [300]) },
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
@@ -44,5 +45,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [plugin(({ addVariant }) => addVariant('light', 'html.light &'))],
 }

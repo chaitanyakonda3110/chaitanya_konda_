@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleDashed, ExternalLink, FileText, Maximize2, Timer } from 'lucide-react'
 import type { Project, Status } from '../../data/types'
@@ -46,7 +46,7 @@ function Gallery({ p }: { p: Project }) {
             </div>
           )}
           <Img src={first.src} alt={first.alt} className={`w-full ${first.kind === 'poster' ? 'mx-auto max-h-[520px] w-auto' : ''} transition-transform duration-700 group-hover:scale-[1.015]`} />
-          <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-black/60 text-zinc-200 opacity-0 transition group-hover:opacity-100">
+          <span className="absolute bottom-3 right-3 grid h-8 w-8 place-items-center theme-dark rounded-full bg-black/60 text-zinc-200 opacity-0 transition group-hover:opacity-100">
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
         </button>
@@ -226,7 +226,7 @@ export function ProjectDetail({ project: p, onClose, onNavigate }: { project: Pr
                 <ul className="space-y-2">
                   {p.outcomes.map((o) => (
                     <li key={o} className="flex gap-2.5 text-sm leading-relaxed text-zinc-300">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" style={{ color: p.accent }} />
+                      <CheckCircle2 className="tone mt-0.5 h-4 w-4 shrink-0" style={{ '--tone': p.accent } as CSSProperties} />
                       {o}
                     </li>
                   ))}

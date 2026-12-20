@@ -445,7 +445,11 @@ export const projects: Project[] = [
       { title: 'Recovery centre', detail: 'Email and password resets verified with registered details.' },
     ],
     challenges: [],
-    outcomes: ['Listed on my resume as the “Digital Banking Web Application” project.'],
+    outcomes: [
+      'Delivered a working end-to-end banking flow: registration, login, deposits, withdrawals, credential recovery and profile management.',
+      'Sessions end after 5 minutes of inactivity and are invalidated whenever the server restarts.',
+      'Overdraft checks stop any withdrawal larger than the available balance.',
+    ],
     links: [{ label: 'Source code', href: `${GH}/chay_bank`, kind: 'github' }],
   },
 

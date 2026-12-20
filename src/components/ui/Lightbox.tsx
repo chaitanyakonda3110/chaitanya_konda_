@@ -43,7 +43,7 @@ export function Lightbox({ images, index: start, onClose }: Props) {
 
   return createPortal(
     <motion.div
-      className="fixed inset-0 z-[80] flex flex-col bg-black/92 backdrop-blur-xl"
+      className="theme-dark fixed inset-0 z-[80] flex flex-col bg-black/[0.92] backdrop-blur-xl"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

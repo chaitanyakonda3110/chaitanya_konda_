@@ -8,7 +8,7 @@ import { Spotlight } from '../ui/Spotlight'
 import { Lightbox } from '../ui/Lightbox'
 
 export function Experience() {
-  const [openId, setOpenId] = useState<string | null>('tcs')
+  const [openId, setOpenId] = useState<string | null>(null)
   const [cert, setCert] = useState<{ src: string; alt: string } | null>(null)
 
   return (

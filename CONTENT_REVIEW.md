@@ -30,7 +30,7 @@ Nothing was invented. Where something could not be backed up, it was left out. T
 ## 3. Discrepancies found
 
 - The **résumé says IGRIS uses PostgreSQL**, but the IGRIS code uses **SQLite + ChromaDB**. The site follows the code. Consider fixing the résumé.
-- The **Agile Capital Services** certificate shows "grade C". The internship is listed, but the certificate image is deliberately not displayed.
+- The **Agile Capital Services** certificate (6 Jan – 1 Mar 2026) is now shown under Experience, at your request. Note that it states "final grade of C", which visitors who open it will see.
 
 ## 4. Corrected from source
 
