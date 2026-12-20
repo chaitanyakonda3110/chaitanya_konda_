@@ -63,10 +63,10 @@ export const experience: Experience[] = [
     period: 'Nov 2023 – May 2025',
     location: 'Indore, Madhya Pradesh',
     summary:
-      'Provided L2 production support on Unisys mainframe applications (booking, guest and operational systems) for an enterprise travel & hospitality client in the Americas. Moved from production support into Site Reliability Engineering responsibilities within nine months.',
+      'Provided L2 production support on business-critical mainframe applications for an enterprise client. Moved from production support into Site Reliability Engineering responsibilities within nine months.',
     responsibilities: [
       'Managed 10–30 production incidents a day (up to 150 during outages) end to end through ServiceNow.',
-      'Acted as a primary point of contact for the client’s US and Australia stakeholders, resolving critical system and application issues within SLA.',
+      'Acted as a primary point of contact for the client’s international stakeholders, resolving critical system and application issues within SLA.',
       'Prepared daily, weekly and monthly Excel / Google Sheets reports for SLA and KPI tracking.',
       'Collaborated with cross-functional engineering teams on critical incidents.',
     ],
@@ -82,7 +82,7 @@ export const experience: Experience[] = [
       { value: '35–40', label: 'SOPs authored' },
       { value: '9 mo', label: 'to SRE scope' },
     ],
-    tools: ['Unisys Mainframe', 'COBOL', 'ServiceNow', 'Incident & Problem Mgmt', 'SLA / KPI reporting', 'Excel', 'Google Sheets'],
+    tools: ['Mainframe applications', 'ServiceNow', 'Incident & Problem Mgmt', 'SLA / KPI reporting', 'Excel', 'Google Sheets'],
   },
   {
     id: 'mechathon',

@@ -41,7 +41,7 @@ export const story = [
   {
     kicker: 'Industry',
     title: 'Where reliability is the product',
-    body: 'At Tata Consultancy Services I worked as an Assistant System Engineer in L2 production support for an enterprise travel & hospitality client. I handled 10–30 incidents a day, and up to 150 during outages. I ran 20+ root-cause analyses and wrote 35–40 SOPs that the team adopted as standard. Within nine months I moved into Site Reliability Engineering responsibilities. That is where I learned that most operational problems are process problems.',
+    body: 'At Tata Consultancy Services I worked as an Assistant System Engineer in L2 production support for an enterprise client. I handled 10–30 incidents a day, and up to 150 during outages. I ran 20+ root-cause analyses and wrote 35–40 SOPs that the team adopted as standard. Within nine months I moved into Site Reliability Engineering responsibilities. That is where I learned that most operational problems are process problems.',
   },
   {
     kicker: 'Management',

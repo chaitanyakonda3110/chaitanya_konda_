@@ -66,8 +66,7 @@ export const skillGroups: SkillGroup[] = [
     blurb: 'Enough engineering depth to build the tools I need.',
     hue: '#8b9cff',
     skills: [
-      { name: 'Unisys Mainframe', level: 'applied', evidence: 'TCS production support' },
-      { name: 'COBOL', level: 'applied', evidence: 'TCS production support' },
+      { name: 'Mainframe applications', level: 'applied', evidence: 'TCS production support' },
       { name: 'ServiceNow', level: 'applied', evidence: 'TCS incident management' },
       { name: 'React · TypeScript · Vite', level: 'applied', evidence: 'Event platforms · IGRIS frontend' },
       { name: 'HTML · CSS · JavaScript', level: 'applied', evidence: 'Event platforms · Flask apps' },

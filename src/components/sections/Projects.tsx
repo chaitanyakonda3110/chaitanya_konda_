@@ -7,6 +7,8 @@ import { Spotlight } from '../ui/Spotlight'
 import { StatusBadge } from '../ui/StatusBadge'
 import { ProjectVisual } from '../project/ProjectVisual'
 
+const MORE = ['stratify-ai', 'chay-bank']
+
 const filters: { id: string; label: string; slugs?: string[] }[] = [
   { id: 'all', label: 'All work' },
   { id: 'ops', label: 'Operations & Analytics', slugs: ['quick-commerce-research', 'smart-inventory', 'cracktheops', 'stratify-ai'] },
@@ -17,10 +19,12 @@ const filters: { id: string; label: string; slugs?: string[] }[] = [
 
 export function Projects({ openProject }: { openProject: (slug: string) => void }) {
   const [filter, setFilter] = useState('all')
+  const [showMore, setShowMore] = useState(false)
   const list = useMemo(() => {
     const f = filters.find((x) => x.id === filter)
-    return f?.slugs ? projects.filter((p) => f.slugs!.includes(p.slug)) : projects
-  }, [filter])
+    if (f?.slugs) return projects.filter((p) => f.slugs!.includes(p.slug))
+    return showMore ? projects : projects.filter((p) => !MORE.includes(p.slug))
+  }, [filter, showMore])
 
   return (
     <Section
@@ -99,6 +103,17 @@ export function Projects({ openProject }: { openProject: (slug: string) => void 
           })}
         </AnimatePresence>
       </motion.ul>
+
+      {filter === 'all' && (
+        <div className="mt-6 flex justify-center">
+          <button
+            onClick={() => setShowMore((v) => !v)}
+            className="rounded-full border border-white/10 px-5 py-2 text-[13px] text-zinc-300 transition-colors hover:text-white"
+          >
+            {showMore ? 'Show fewer projects' : `More projects (${MORE.length})`}
+          </button>
+        </div>
+      )}
     </Section>
   )
 }
